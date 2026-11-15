@@ -129,4 +129,13 @@ public class GLFW {
     public static native void nativeSurfaceUpdated();
     public static native void nativeNotifyGamepadConnected();
     public static native void nativeSetWindowAttribs(int attrib, boolean value);
+    public static native int nativeGetFps();
+
+    public static int getFps() {
+        try {
+            return nativeGetFps();
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
 }

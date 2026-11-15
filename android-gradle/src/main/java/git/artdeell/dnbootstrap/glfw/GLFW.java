@@ -4,12 +4,9 @@ import android.graphics.Bitmap;
 import android.util.Log;
 import android.view.Surface;
 
-import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
-
-import git.artdeell.dnbootstrap.utils.Utils;
 
 public class GLFW {
     public interface PosCallback {
@@ -129,4 +126,13 @@ public class GLFW {
     public static native void nativeSurfaceUpdated();
     public static native void nativeNotifyGamepadConnected();
     public static native void nativeSetWindowAttribs(int attrib, boolean value);
+    public static native int nativeGetFps();
+
+    public static int getFps() {
+        try {
+            return nativeGetFps();
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
 }

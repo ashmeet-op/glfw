@@ -1569,3 +1569,10 @@ Java_git_artdeell_dnbootstrap_glfw_GLFW_nativeSetWindowAttribs(JNIEnv *env, jcla
             break;
     }
 }
+
+extern int nativeGetFps(void);
+
+JNIEXPORT jint JNICALL
+Java_git_artdeell_dnbootstrap_glfw_GLFW_nativeGetFps(JNIEnv *env, jclass clazz) {
+    return nativeGetFps();
+}
