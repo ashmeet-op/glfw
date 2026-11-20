@@ -947,9 +947,9 @@ GLFWbool _glfwCreateContextEGL(_GLFWwindow* window,
         // It might appear as a real client library
         if(!window->context.egl.client){
             if (ctxconfig->client == GLFW_OPENGL_API)
-                window->context.egl.client = mojoexec_acq_gl_handle();
+                window->context.egl.client = mojoexec_acq_egl_handle();
             else
-                window->context.egl.client = mojoexec_acq_gles_handle();
+                window->context.egl.client = mojoexec_acq_egl_handle();
 
             if (!window->context.egl.client)
                 window->context.egl.client = mojoexec_acq_egl_handle();
