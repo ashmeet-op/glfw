@@ -4,10 +4,11 @@ plugins {
 
 android {
     namespace 'git.artdeell.dnbglfw'
-    compileSdk 36
+    compileSdk 37
 
     defaultConfig {
-        minSdk 21
+        minSdk 27
+        targetSdk 37
     }
 
     buildTypes {
@@ -17,14 +18,14 @@ android {
         }
 
         release {
-            // Don't set to true or java.awt will be a.a or something similar.
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
-
     }
 
-    ndkVersion "29.0.14206865"
+    lint {
+        disable 'CheckReleaseAarMetadata'
+    }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
