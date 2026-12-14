@@ -4,12 +4,9 @@ import android.graphics.Bitmap;
 import android.util.Log;
 import android.view.Surface;
 
-import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
-
-import git.artdeell.dnbootstrap.utils.Utils;
 
 public class GLFW {
     public interface PosCallback {
